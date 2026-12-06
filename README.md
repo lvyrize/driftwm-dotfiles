@@ -15,18 +15,18 @@ The dock is written in [Quickshell](https://quickshell.org) and uses about 100 M
 
 ## Install
 
-You need Arch Linux or an Arch-based distro (CachyOS, EndeavourOS, Manjaro and so on).
+You need Arch Linux or an Arch-based distro (CachyOS, EndeavourOS, Manjaro and so on). Run this in a terminal:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/lvyrize/driftwm-dotfiles/main/install.sh | bash
+```
+
+It downloads the repo to `~/.local/share/driftwm-dotfiles` and runs the installer from there. If you'd rather read the script first, clone the repo and run it yourself:
 
 ```bash
 git clone https://github.com/lvyrize/driftwm-dotfiles.git
 cd driftwm-dotfiles
 ./install.sh
-```
-
-The repo is private for now, so cloning only works for people with access who are logged in to GitHub (`gh auth login`). Once it's public, this one line will do the same:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/lvyrize/driftwm-dotfiles/main/install.sh | bash
 ```
 
 The installer shows what it's going to do and asks once before it starts. Then it:
