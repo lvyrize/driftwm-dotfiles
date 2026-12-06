@@ -56,6 +56,8 @@ Super is the Windows key. These are the ones you'll use most. The Welcome guide 
 | Super+R | App launcher |
 | Super+C | Close the window |
 | Super+Tab | See every window, then click one to fly to it |
+| Alt+Tab | Next window, Alt+Shift+Tab goes back |
+| Super+arrow keys | Jump to the nearest window in that direction |
 | Super+1 to 9 | Go to a spot |
 | Super+Shift+1 to 9 | Send the focused window to a spot |
 | Super+M | Fill the screen with gaps, again to undo |

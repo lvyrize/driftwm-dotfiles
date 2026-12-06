@@ -21,6 +21,7 @@ ShellRoot {
                     [["Super", "Q"], "Open a terminal."],
                     [["Super", "R"], "Search for an app and open it."],
                     [["Super", "Tab"], "Zoom out to see every window. Click one to fly back to it."],
+                    [["Alt", "Tab"], "Switch to the next window, like on any other desktop."],
                     [["Super", "1-9"], "Jump to one of nine spots on the canvas. Each app can have its own."],
                     [["Super", "/"], "Open this guide again."]
                 ] }
@@ -56,7 +57,7 @@ ShellRoot {
         {
             nav: "Keys", icon: "keyboard",
             title: "Keys",
-            intro: "Super is the Windows key. All of these live in ~/.config/driftwm/config.toml, and Super+Alt+R reloads it after you change something.",
+            intro: "Super is the Windows key. Alt+Tab and Super+arrows are driftwm defaults, the rest are in ~/.config/driftwm/config.toml. Super+Alt+R reloads it after you change something.",
             groups: [
                 { name: "Apps", rows: [
                     [["Super", "Q"], "Terminal (kitty)"],
@@ -65,6 +66,8 @@ ShellRoot {
                     [["Super", "L"], "Lock the screen"]
                 ] },
                 { name: "Windows", rows: [
+                    [["Alt", "Tab"], "Next window (Alt+Shift+Tab goes back)"],
+                    [["Super", "Arrows"], "Jump to the nearest window in that direction"],
                     [["Super", "M"], "Fill the screen, leaving the gaps and the dock clear. Again to undo."],
                     [["Super", "Shift", "F"], "Fullscreen"]
                 ] },
