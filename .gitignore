@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# made on each machine by the shell and theme.py
+config/driftwm/shell/theme.json
+config/driftwm/shell/settings.json
+config/driftwm/shell/walls.json

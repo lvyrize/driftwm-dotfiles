@@ -1,0 +1,146 @@
+# driftwm config from driftwm-dotfiles.
+# The installer replaces @HOME@ with your home folder.
+# Every option is explained in /etc/driftwm/config.reference.toml.
+# Super+Alt+R reloads this file after you edit it.
+
+mod_key = "super"
+focus_follows_mouse = false
+window_placement = "center"   # new windows open where you're looking
+
+autostart = [
+  "qs -p ~/.config/driftwm/shell",                  # the dock, panels and notifications
+  "~/.config/driftwm/shell/bin/relaunch-all.sh",    # reopen the apps you had open last time
+  "~/.config/driftwm/shell/bin/welcome.sh --first-run",  # the Welcome guide, once
+]
+
+[env]
+TERMINAL = "kitty"
+LAUNCHER = "fuzzel --config @HOME@/.config/driftwm/fuzzel.ini"
+
+[input.keyboard]
+layout = "us"
+
+[input.mouse]
+accel_profile = "flat"
+
+[navigation]
+camera_speed = 0.35           # how fast the view flies between spots
+auto_navigate_on_click = true # clicking a half-visible window slides it into view
+
+# Spots: places on the canvas you can jump to with Super+1..9.
+# Super+Ctrl+number moves a spot to where you are now.
+[navigation.bookmarks]
+"1" = [0, 0]
+"2" = [3000, 0]
+"3" = [6000, 0]
+"4" = [9000, 0]
+"5" = [12000, 0]
+"6" = [15000, 0]
+"7" = [18000, 0]
+"8" = [21000, 0]
+"9" = [24000, 0]
+
+[zoom]
+reset_on_new_window = true
+fit_padding = 120.0
+interact_min = 0.99           # when zoomed out, clicking a window flies to it at full size
+
+[snap]
+gap = 8.0                     # space between windows
+outer_gap = 6.0               # space to the screen edge and the dock
+
+[decorations]
+default_mode = "minimal"      # no title bars
+corner_radius = 12
+shadow = false
+blur = true                   # frost what's behind see-through apps like kitty
+border_width = 1
+border_color = "#434343"      # set by the theme, see Settings in the dock
+border_color_focused = "#fdf5c9"
+
+[effects]
+blur_radius = 4
+blur_strength = 2.0
+animation_speed = 0.6
+animation_scale = 1.0
+
+[background]
+type = "wallpaper"
+path = "@HOME@/Pictures/Wallpapers/driftwm-default.png"  # wallpaper
+
+[keybindings]
+# apps
+"mod+q" = "exec kitty"
+"mod+r" = "exec-launcher"
+"mod+c" = "close-window"
+"mod+l" = "spawn swaylock -f -c 0c0c0a"
+
+# windows
+"mod+m" = "spawn @HOME@/.config/driftwm/shell/bin/maximize.py"   # fill the screen with gaps (press again to undo)
+"mod+alt+f" = "spawn @HOME@/.config/driftwm/shell/bin/maximize.py"
+"mod+shift+f" = "toggle-fullscreen"
+
+# zoom
+"mod+tab" = "zoom-to-fit"     # see everything, then click a window to fly to it
+"mod+w" = "zoom-to-fit"
+"mod+0" = "zoom-reset"
+"mod+minus" = "zoom-out"
+"mod+equal" = "zoom-in"
+
+# shell
+"mod+n" = "spawn qs -p @HOME@/.config/driftwm/shell ipc call island open ntf"   # notifications
+"mod+shift+w" = "spawn @HOME@/.config/driftwm/shell/bin/walls-toggle.sh"         # wallpaper picker
+"mod+slash" = "spawn @HOME@/.config/driftwm/shell/bin/welcome.sh"                # this guide again
+"mod+alt+r" = "reload-config"
+
+# media and screenshots
+"mod+space" = "spawn playerctl play-pause"
+"mod+shift+s" = "spawn grim -g \"$(slurp -d)\" - | wl-copy"   # area to clipboard
+"Print" = "spawn grim -g \"$(slurp -d)\" - | wl-copy"
+"super+Print" = "spawn grim - | wl-copy"                        # whole screen to clipboard
+
+# spots
+"mod+1" = "spawn @HOME@/.config/driftwm/shell/bin/go-to-spot.sh 1"
+"mod+2" = "spawn @HOME@/.config/driftwm/shell/bin/go-to-spot.sh 2"
+"mod+3" = "spawn @HOME@/.config/driftwm/shell/bin/go-to-spot.sh 3"
+"mod+4" = "spawn @HOME@/.config/driftwm/shell/bin/go-to-spot.sh 4"
+"mod+5" = "spawn @HOME@/.config/driftwm/shell/bin/go-to-spot.sh 5"
+"mod+6" = "spawn @HOME@/.config/driftwm/shell/bin/go-to-spot.sh 6"
+"mod+7" = "spawn @HOME@/.config/driftwm/shell/bin/go-to-spot.sh 7"
+"mod+8" = "spawn @HOME@/.config/driftwm/shell/bin/go-to-spot.sh 8"
+"mod+9" = "spawn @HOME@/.config/driftwm/shell/bin/go-to-spot.sh 9"
+"mod+shift+1" = "move-to-bookmark 1"
+"mod+shift+2" = "move-to-bookmark 2"
+"mod+shift+3" = "move-to-bookmark 3"
+"mod+shift+4" = "move-to-bookmark 4"
+"mod+shift+5" = "move-to-bookmark 5"
+"mod+shift+6" = "move-to-bookmark 6"
+"mod+shift+7" = "move-to-bookmark 7"
+"mod+shift+8" = "move-to-bookmark 8"
+"mod+shift+9" = "move-to-bookmark 9"
+"mod+ctrl+1" = "set-bookmark 1"
+"mod+ctrl+2" = "set-bookmark 2"
+"mod+ctrl+3" = "set-bookmark 3"
+"mod+ctrl+4" = "set-bookmark 4"
+"mod+ctrl+5" = "set-bookmark 5"
+"mod+ctrl+6" = "set-bookmark 6"
+"mod+ctrl+7" = "set-bookmark 7"
+"mod+ctrl+8" = "set-bookmark 8"
+"mod+ctrl+9" = "set-bookmark 9"
+
+# Window rules pick where and how big an app opens. Example:
+# [[window_rules]]
+# app_id = "firefox"
+# position = [3000, 0]        # spot 2
+# size = [1908, 1030]
+
+[mouse.on-window]
+"alt+middle" = "spawn @HOME@/.config/driftwm/shell/bin/maximize.py"
+"mod+left" = "move-window"
+"mod+right" = "resize-window"
+
+[mouse.on-canvas]
+"wheel-scroll" = "zoom"
+
+[mouse.anywhere]
+"mod+wheel-scroll" = "zoom"
